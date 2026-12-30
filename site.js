@@ -114,7 +114,10 @@ document.querySelectorAll('[data-demo], [data-cite], [data-photo]').forEach(link
     video.hidden = !link.dataset.demo;
     citation.hidden = !link.dataset.cite;
     const actions = viewer.querySelector('.actions');
-    if (actions) actions.hidden = video.hidden || !link.closest('#grimodex');
+    const isGrimoDex = !!link.closest('#grimodex') && !video.hidden;
+    if (actions) actions.hidden = !isGrimoDex;
+    if (isGrimoDex) video.poster = 'images/grimodex-poster.webp';
+    else video.removeAttribute('poster');
     if (link.dataset.photo) {
       title.textContent = link.dataset.photo;
       viewer.showModal();
@@ -170,20 +173,9 @@ let progressFrame;
 function trackPreview(cover, clip) {
   const sequence = cover.dataset.frames && clip.getAnimations()[0];
   const loopLength = sequence && sequence.effect.getTiming().duration;
-  // One encoded frame contains the overview and two 128px close-ups below it.
-  // Use that same frame for all three views, even after a loop or a pause.
-  const views = [...cover.querySelectorAll('.hand-cams canvas')].map(c => c.getContext('2d'));
-  let lastFrame = -1;
   function update() {
     const progress = sequence ? (sequence.currentTime % loopLength) / loopLength : clip.currentTime / clip.duration;
     if (Number.isFinite(progress)) cover.style.setProperty('--progress', progress);
-    if (views.length && cover.matches(':hover, :focus-visible') && clip.readyState >= 2) {
-      const frame = Math.floor(clip.currentTime * 20);
-      if (frame !== lastFrame) {
-        views.forEach((ctx, i) => ctx?.drawImage(clip, i * 128, 288, 128, 128, 0, 0, 128, 128));
-        lastFrame = frame;
-      }
-    }
     progressFrame = requestAnimationFrame(update);
   }
   update();

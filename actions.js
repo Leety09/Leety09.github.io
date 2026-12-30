@@ -1,17 +1,17 @@
-// Hand-labelled chapter marks for the full Bench2Dex recording.
+// Chapter boundaries in the 30 fps GrimoDex project film.
 (() => {
   const clip = document.querySelector('video[data-actions]');
   const steps = [
-    [0, 'Grasp the first packet', 'packet'],
-    [12, 'Lift the spatula', 'spatula'],
-    [17.55, 'Grasp the second packet', 'second'],
-    [23.15, 'Reach for the brush', 'brush']
+    [0, 'Overview & demos', 'overview'],
+    [1363 / 30, 'Benchmark results', 'results'],
+    [1878 / 30, 'How it works', 'method'],
+    [2687 / 30, 'Four insights', 'insights']
   ];
   const controls = document.createElement('div');
   controls.className = 'actions';
   controls.hidden = clip.hidden;
   controls.setAttribute('role', 'group');
-  controls.setAttribute('aria-label', 'Jump to an action in the GrimoDex recording');
+  controls.setAttribute('aria-label', 'GrimoDex video chapters');
   let bufferedSource;
   let selection = 0;
   async function jump(time) {
@@ -21,13 +21,17 @@
     // In that case the browser needs a local, seekable copy for chapter jumps.
     if (time && /^https?:/.test(source) && (!clip.seekable.length || clip.seekable.end(0) === 0)) {
       try {
-        bufferedSource ??= fetch(source).then(response => {
-          if (!response.ok) throw new Error();
-          return response.blob();
-        }).then(blob => URL.createObjectURL(blob));
+        // Check for byte-range support before fetching a full copy. This also
+        // covers a chapter click on the detail page before playback starts.
+        bufferedSource ??= fetch(source, { method: 'HEAD' }).then(async response => {
+          if (!response.ok || response.headers.get('accept-ranges') === 'bytes') return null;
+          const file = await fetch(source);
+          if (!file.ok) throw new Error();
+          return URL.createObjectURL(await file.blob());
+        });
         const url = await bufferedSource;
         if (request !== selection || clip.src !== source) return;
-        clip.src = url;
+        if (url) clip.src = url;
       } catch {
         bufferedSource = null;
         if (request !== selection || clip.src !== source) return;
@@ -39,7 +43,7 @@
   const buttons = steps.map(([time, label, key]) => {
     const button = document.createElement('button');
     const timestamp = document.createElement('span');
-    timestamp.textContent = '0:' + String(Math.floor(time)).padStart(2, '0');
+    timestamp.textContent = Math.floor(time / 60) + ':' + String(Math.floor(time % 60)).padStart(2, '0');
     button.type = 'button';
     button.dataset.chapter = key;
     button.append(timestamp, label);

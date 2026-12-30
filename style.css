@@ -220,45 +220,7 @@ p a:hover, .resources a:hover, .email:hover, .detail-links a:hover, .back:hover,
 .cover img, .preview { width: 100%; height: 100%; object-fit: cover; }
 .preview { position: absolute; top: 0; left: 0; opacity: 0; transition: opacity .32s; }
 .preview.playing { opacity: 1; }
-#grimodex .preview { object-position: top; }
-.hand-cams {
-  position: absolute;
-  left: 5%;
-  bottom: 8%;
-  z-index: 1;
-  display: flex;
-  gap: 8%;
-  width: 54%;
-  opacity: 0;
-  transform: translateY(5px);
-  transition: opacity .2s, transform .27s;
-  pointer-events: none;
-}
-.cover:has(.preview.playing):is(:hover, :focus-visible) .hand-cams {
-  opacity: 1;
-  transform: none;
-}
-.hand-cams span { position: relative; width: 46%; }
-.hand-cams canvas {
-  display: block;
-  width: 100%;
-  border-radius: 50%;
-  border: 1.5px solid white;
-  background: #141b28;
-  box-shadow: 0 2px 8px #121d344a;
-}
-.hand-cams span::after {
-  content: attr(data-hand);
-  position: absolute;
-  bottom: -2px;
-  left: -2px;
-  color: white;
-  background: #182641;
-  font: 580 9px/15px Inter, sans-serif;
-  text-align: center;
-  width: 15px;
-  border-radius: 50%;
-}
+#grimodex .cover, .detail video[data-actions] { aspect-ratio: 16 / 9; height: auto; }
 /* The six photographs come from the real-world row of the paper figure. */
 .cover .sequence {
   position: absolute;
@@ -286,6 +248,18 @@ p a:hover, .resources a:hover, .email:hover, .detail-links a:hover, .back:hover,
   transition: opacity .2s, transform .2s;
 }
 .expand .icon { width: 16px; height: 16px; }
+.expand.duration {
+  display: flex;
+  gap: 3px;
+  width: auto;
+  height: auto;
+  padding: 3px 6px 3px 4px;
+  font-size: .7rem;
+  font-weight: 580;
+  font-variant-numeric: tabular-nums;
+  background: #081122cb;
+}
+.duration .icon { width: 13px; height: 13px; }
 .cover:hover .expand, .cover:focus-visible .expand { transform: scale(1.12); background-color: #0e172acc; }
 .cover::after {
   content: "";
