@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GrimoDex: How Far Can Robot-Use Agents Reach in Cross-Embodiment Dexterous Manipulation? | Tianyu Li</title>
+  <meta name="description" content="GrimoDex uses touch and hand mechanics to write standalone programs for two-handed robot tasks across 12 arm–hand configurations.">
+  <link rel="canonical" href="https://leety09.github.io/grimodex.html">
+  <link rel="icon" type="image/svg+xml" href="images/mark.svg?v=4">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://leety09.github.io/grimodex.html">
+  <meta property="og:title" content="GrimoDex: How Far Can Robot-Use Agents Reach in Cross-Embodiment Dexterous Manipulation?">
+  <meta property="og:description" content="GrimoDex uses touch and hand mechanics to write standalone programs for two-handed robot tasks across 12 arm–hand configurations.">
+  <meta property="og:image" content="https://leety09.github.io/images/grimodex-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GrimoDex: How Far Can Robot-Use Agents Reach in Cross-Embodiment Dexterous Manipulation?">
+  <meta name="twitter:description" content="GrimoDex uses touch and hand mechanics to write standalone programs for two-handed robot tasks across 12 arm–hand configurations.">
+  <meta name="twitter:image" content="https://leety09.github.io/images/grimodex-og.png">
+  <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="theme.js?v=6"></script>
+  <script defer src="actions.js?v=6"></script>
+  <link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+  <header class="paper-nav">
+    <a class="back" href="index.html#grimodex">← Tianyu Li</a>
+    <a class="all-papers" href="index.html#research">All publications</a>
+      <div class="tools">
+        <button type="button" class="icon-button theme" aria-label="Toggle dark mode" aria-pressed="false" hidden>
+          <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 14.1A9.2 9.2 0 0 1 9.9 3a9.2 9.2 0 1 0 11 11.1Z"/></svg>
+          <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+        </button>
+      </div>
+  </header>
+
+  <main class="container detail" id="grimodex">
+    <div class="venue"><span>arXiv preprint</span> 2026</div>
+    <h1>GrimoDex: How Far Can Robot-Use Agents Reach in Cross-Embodiment Dexterous Manipulation?</h1>
+    <p class="authors">Wenhui Huang, <strong>Tianyu Li</strong>, Yuman Gao, Daoyuan Zhu, Jianfei Yang</p>
+    <div class="detail-links">
+      <a class="button primary" href="https://oscarhuangwind.github.io/GrimoDex/">Project page ↗</a>
+      <a class="button" href="https://arxiv.org/abs/2612.28344">Paper</a>
+      <a class="button" href="https://bench2dex.github.io/Bench2Dex-Leaderboard/">Bench2Dex leaderboard</a>
+      <a class="button" href="citations/grimodex.bib" download>BibTeX ↓</a>
+    </div>
+    <div class="summary">
+      <p>What can a robot reuse when it switches hands? GrimoDex gives an agent a description of each hand’s physical limits and a set of shared gestures. The agent tries grasps in simulation, uses touch to check its grip and turns successful strategies into programs that run without a language model.</p>
+      <p>Across 26 two-handed tasks and 12 arm–hand configurations in Bench2Dex, these programs achieved an <strong>80.3% success rate</strong>. Tools such as a check for first contact carried over to new tasks. The agent still had to find a new grasp for each hand.</p>
+    </div>
+    <figure class="demo-figure" id="demo">
+      <video controls playsinline data-actions preload="none" poster="images/grimodex-tray.webp" aria-label="Simulated robot hands preparing a baking tray" src="videos/grimodex.mp4"></video>
+      <figcaption>Baking tray preparation in Bench2Dex. The top row shows the workspace. The lower views show the robot’s fingertips.</figcaption>
+    </figure>
+    <a class="back" href="index.html#grimodex">← Back to publications</a>
+  </main>
+</body>
+</html>

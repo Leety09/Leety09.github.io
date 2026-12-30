@@ -1,519 +1,256 @@
-<!DOCTYPE html>
-<!--
-  ============================================================================
-  Tianyu Li — Personal Homepage  (v6: sticky top nav + sidebar)
-  ----------------------------------------------------------------------------
-  PLACEHOLDERS TO FILL — search for "FILL:" or the attribute  data-fill="..."
-    • Photo        -> .photo   (replace placeholder with  <img src="me.jpg" alt="Tianyu Li">)
-    • Location     -> .loc text (currently "Singapore")
-    • GitHub / Scholar / CV links     (sidebar)
-    • School / company logos  -> each .logo box (replace with  <img src="ntu.png" alt="NTU">)
-    • Supervisors  -> .sup text in Research Experience
-    • Paper PDF / code / project / demo links + demo media   (Publications)
-    • News items / dates    -> edit the <li> entries under #news
-  Every  href="#"  with a  data-fill  attribute is waiting for a real URL.
-  ============================================================================
--->
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Tianyu Li — Embodied AI &amp; Robot Learning</title>
-<meta name="description" content="Tianyu Li — incoming MSc at NTU; embodied AI and robotic manipulation, vision-language-action models, complex grasping benchmarks, and sim-to-real." />
-<meta name="theme-color" content="#5178D7" />
-<link rel="canonical" href="https://leety09.github.io/" />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://leety09.github.io/" />
-<meta property="og:title" content="Tianyu Li — Embodied AI &amp; Robot Learning" />
-<meta property="og:description" content="MSc Robotics &amp; Intelligent Systems student at NTU, focusing on Embodied AI, Robot Learning, and Vision-Language-Action Models." />
-<meta property="og:image" content="https://leety09.github.io/images/homepage-og.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Tianyu Li — Embodied AI &amp; Robot Learning" />
-<meta name="twitter:description" content="MSc Robotics &amp; Intelligent Systems student at NTU, focusing on Embodied AI, Robot Learning, and Vision-Language-Action Models." />
-<meta name="twitter:image" content="https://leety09.github.io/images/homepage-og.png" />
-<link rel="icon" type="image/png" href="images/favicon.png" />
-<link rel="apple-touch-icon" href="images/favicon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<style>
-  :root{
-    --paper:#FFFFFF;
-    --surface:#FFFFFF;
-    --ink:#071A46;
-    --ink-soft:#183363;
-    --ink-faint:#52678F;
-    --line:rgba(112,137,190,.18);
-    --line-strong:rgba(91,119,178,.30);
-    --accent:#4974D5;
-    --accent-deep:#315BB8;
-    --accent-wash:rgba(73,116,213,.10);
-    --grad:linear-gradient(120deg,#6AA7F7 0%,#667EEA 50%,#8197F0 100%);
-    --text-grad:linear-gradient(105deg,#176BDB 0%,#4F63E8 42%,#8B3FD1 100%);
-    --signal:#557ED8;
-    --font-display:'Nunito','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
-    --font-body:'Nunito','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
-    --font-mono:'DM Mono','SFMono-Regular',monospace;
-    --topbar-h:62px;
-    --side-w:clamp(228px,22vw,320px);
-    --content-max:1080px;
-    --pad:clamp(26px,4vw,64px);
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;font-size:13px;}
-  body{margin:0;background:#FFFFFF;color:var(--ink);font-family:var(--font-body);font-size:1rem;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
-  a{color:inherit;text-decoration:none;}
-  img{max-width:100%;display:block;}
-  ::selection{background:var(--accent);color:#fff;}
-
-  /* =========================================================
-     TOP NAV  (sticky, full width, scroll-highlight)
-  ========================================================= */
-  .topbar{position:sticky;top:0;z-index:60;height:var(--topbar-h);background:rgba(255,255,255,.90);backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid var(--line);}
-  .topbar-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 var(--pad);}
-  .brand{font-family:var(--font-mono);font-size:.88rem;letter-spacing:.04em;font-weight:700;flex:none;}
-  .brand span{color:var(--accent);}
-  .topnav{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;}
-  .topnav::-webkit-scrollbar{display:none;}
-  .topnav a{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-faint);padding:8px 13px;border-radius:8px;white-space:nowrap;transition:color .2s ease,background .2s ease;}
-  .topnav a:hover{color:var(--ink-soft);background:var(--accent-wash);}
-  .topnav a.active{color:var(--accent);background:var(--accent-wash);font-weight:700;}
-  @media(max-width:560px){.brand{display:none;}.topbar-inner{justify-content:flex-start;}}
-
-  /* =========================================================
-     LAYOUT
-  ========================================================= */
-  .layout{display:grid;grid-template-columns:var(--side-w) 1fr;}
-  @media(max-width:960px){.layout{grid-template-columns:1fr;}}
-
-  .sidebar{position:sticky;top:var(--topbar-h);height:calc(100vh - var(--topbar-h));overflow-y:auto;background:#FFFFFF;border-right:1px solid var(--line);padding:26px clamp(22px,2vw,34px);display:flex;flex-direction:column;}
-  .side-inner{display:flex;flex-direction:column;height:100%;}
-
-  .photo{
-    position:relative;flex:0 0 auto;width:100%;max-width:clamp(132px,12vw,166px);margin:0 auto;aspect-ratio:2/3;border-radius:50%;overflow:hidden;
-    background:linear-gradient(160deg,#EEF6FF,#E5E9FF);border:1px solid var(--line-strong);
-    display:flex;align-items:center;justify-content:center;box-shadow:0 18px 42px -26px rgba(47,83,160,.42);
-  }
-  .photo img{width:100%;height:100%;object-fit:cover;}
-  .photo .ph{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);text-align:center;padding:0 16px;line-height:1.8;}
-  .photo .ph svg{width:34px;height:34px;margin:0 auto 10px;display:block;opacity:.5;}
-
-  .name{font-family:var(--font-display);font-weight:700;font-size:2.1rem;letter-spacing:-.025em;text-align:center;margin:18px 0 4px;line-height:1;}
-  .name,.sec-head h2,.role b,.intro b,.news .what b,.authors .me{
-    color:var(--accent-deep);
-    background:var(--text-grad);
-    -webkit-background-clip:text;
-    background-clip:text;
-    -webkit-text-fill-color:transparent;
-  }
-  .zh{font-family:var(--font-display);font-size:1.45rem;font-weight:700;letter-spacing:.14em;text-align:center;margin:3px 0 10px;color:var(--ink);}
-  .role{font-size:1rem;color:var(--ink-soft);text-align:center;margin:0;font-weight:500;line-height:1.45;}
-  .role b{font-weight:700;}
-
-  .side-list{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:1px;}
-  .side-list a,.side-list .loc{display:flex;align-items:center;gap:13px;padding:7px 12px;border-radius:10px;font-size:1rem;color:var(--ink-soft);transition:color .22s ease,background .22s ease,transform .22s cubic-bezier(.2,.8,.2,1);}
-  .side-list a:hover,.side-list .loc:hover{color:var(--accent);background:var(--accent-wash);transform:translateX(5px);}
-  .side-list .ic{width:20px;height:20px;flex:none;color:var(--accent);}
-  .side-list .loc .ic{color:var(--signal);}
-
-  .side-foot{margin-top:auto;font-family:var(--font-mono);font-size:.76rem;color:var(--ink-faint);letter-spacing:.03em;padding-top:14px;}
-
-  @media(max-width:960px){
-    .sidebar{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:22px var(--pad);}
-    .side-inner{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:18px;}
-    .photo{flex:none;width:100px;max-width:100px;aspect-ratio:4/5;margin:0;}
-    .id-text{flex:0 1 auto;min-width:0;}
-    .id-text .name{text-align:left;margin:0;font-size:1.8rem;}
-    .id-text .zh{text-align:left;margin:2px 0 0;}
-    .id-text .role{text-align:left;margin:6px 0 0;}
-    .side-list{flex:0 0 auto;margin-left:auto;flex-direction:row;flex-wrap:wrap;gap:8px;}
-    .side-list .loc{display:none;}
-    .side-list .lbl{display:none;}
-    .side-list a{width:40px;height:40px;padding:0;justify-content:center;border:1px solid var(--line-strong);border-radius:11px;}
-    .side-foot{display:none;}
-  }
-  @media(max-width:360px){
-    .side-list{width:100%;margin-left:0;gap:0;justify-content:space-between;}
-  }
-
-  /* =========================================================
-     MAIN
-  ========================================================= */
-  .main{min-width:0;}
-  .block{padding:clamp(36px,5vw,58px) var(--pad) 0;max-width:var(--content-max);scroll-margin-top:calc(var(--topbar-h) + 16px);}
-  .block.first{padding-top:clamp(30px,4vw,46px);}
-  footer{scroll-margin-top:calc(var(--topbar-h) + 16px);}
-
-  .sec-head{display:flex;align-items:center;gap:13px;margin:0 0 32px;padding-bottom:16px;border-bottom:2px solid var(--line);}
-  .sec-head .sec-ic{width:34px;height:34px;border-radius:9px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 9px 22px -11px rgba(61,100,196,.65);}
-  .sec-head .sec-ic svg{width:19px;height:19px;}
-  .sec-head h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.55rem,3.4vw,2.15rem);letter-spacing:-.02em;margin:0;line-height:1;}
-
-  /* ABOUT */
-  .intro{font-size:clamp(1.06rem,1.5vw,1.2rem);color:var(--ink-soft);margin:0;line-height:1.62;}
-  .intro b{font-weight:700;}
-  .intro b .text-link{
-    background:var(--text-grad);
-    -webkit-background-clip:text;
-    background-clip:text;
-    -webkit-text-fill-color:transparent;
-  }
-  .text-link{font-weight:inherit;text-decoration:none;}
-  .intro .text-link{font-weight:800;text-decoration-line:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:var(--accent);}
-  .interest-card{position:relative;margin:30px 0 0;padding:24px 26px 22px;background:#fff;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;box-shadow:0 18px 42px -38px rgba(35,67,135,.5);}
-  .interest-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--text-grad);}
-  .interest-card h3{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-family:var(--font-display);font-size:1.28rem;font-weight:800;color:var(--ink);}
-  .interest-card h3 svg{width:21px;height:21px;color:var(--accent);flex:none;}
-  .interest-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;}
-  .interest-list li{position:relative;padding-left:18px;font-size:.96rem;font-weight:700;color:var(--ink-soft);}
-  .interest-list li::before{content:"";position:absolute;left:1px;top:.63em;width:7px;height:7px;border-radius:2px;background:var(--text-grad);transform:rotate(45deg);}
-  @media(max-width:560px){.interest-card{padding:21px 20px 19px;}.interest-list{grid-template-columns:1fr;gap:9px;}}
-
-  /* NEWS */
-  .news{list-style:none;margin:0;padding:0;max-width:880px;}
-  .news li{display:grid;grid-template-columns:90px 1fr;gap:20px;align-items:baseline;padding:14px 12px;border-top:1px dashed var(--line-strong);border-radius:10px;transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s ease;}
-  .news li:hover{transform:translateX(6px);background:rgba(255,255,255,.38);}
-  .news li:first-child{border-top:none;}
-  .news .when{font-family:var(--font-mono);font-size:.74rem;color:var(--accent);justify-self:start;letter-spacing:.02em;}
-  .news .what{font-size:.98rem;color:var(--ink-soft);margin:0;}
-  .news .what b{font-weight:700;}
-  @media(max-width:520px){.news li{grid-template-columns:1fr;gap:4px;}}
-
-  /* EDUCATION + RESEARCH EXPERIENCE */
-  .cv-item{display:grid;grid-template-columns:64px 1fr auto;gap:20px;align-items:center;padding:20px 12px;border-top:1px solid var(--line);border-radius:12px;transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s ease,box-shadow .22s ease;}
-  .cv-item:hover{transform:translateX(6px);background:rgba(255,255,255,.42);box-shadow:0 14px 35px -30px rgba(45,78,150,.55);}
-  .cv-item:first-of-type{border-top:none;}
-  .logo{width:64px;height:64px;border-radius:14px;background:var(--surface);border:1px solid var(--line-strong);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;}
-  .logo img{width:100%;height:100%;object-fit:contain;padding:8px;}
-  .logo img.logo-ntu{padding:2px;}
-  .logo img.logo-liverpool{padding:3px;}
-  .logo img.logo-smartlab{padding:2px;}
-  .logo .ph{color:var(--ink-faint);}
-  .logo .ph svg{width:24px;height:24px;}
-  .cv-main h3{font-family:var(--font-display);font-weight:600;font-size:1.12rem;margin:0 0 3px;letter-spacing:-.01em;line-height:1.25;}
-  .cv-sub{font-size:.92rem;color:var(--ink-soft);margin:0;}
-  .cv-date{font-family:var(--font-mono);font-size:.76rem;color:var(--ink-faint);white-space:nowrap;text-align:right;}
-  @media(max-width:620px){
-    .cv-item{grid-template-columns:52px 1fr;gap:14px;}
-    .logo{width:52px;height:52px;}
-    .cv-date{grid-column:2;text-align:left;margin-top:2px;}
-  }
-
-  /* PUBLICATIONS */
-  .pub{display:grid;grid-template-columns:260px 1fr;gap:clamp(20px,3vw,34px);padding:28px 12px;border-top:1px solid var(--line);border-radius:14px;transition:transform .24s cubic-bezier(.2,.8,.2,1),background .22s ease,box-shadow .22s ease;}
-  .pub:hover{transform:translateX(6px);background:rgba(255,255,255,.44);box-shadow:0 18px 42px -34px rgba(45,78,150,.62);}
-  .pub:first-of-type{border-top:none;padding-top:8px;}
-  .media{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#EDF5FF,#E7EAFF);border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;align-self:start;}
-  .media.project-media{aspect-ratio:16/9;}
-  .media img,.media video{width:100%;height:100%;object-fit:cover;}
-  .media .ph{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);text-align:center;padding:0 16px;line-height:1.7;}
-  .media .ph svg{width:26px;height:26px;margin:0 auto 8px;display:block;opacity:.6;}
-  .media .tag{position:absolute;top:11px;left:11px;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;background:var(--grad);color:#fff;padding:4px 9px;border-radius:6px;}
-  .pub-body{min-width:0;}
-  .pub-badges{display:flex;align-items:center;gap:11px;margin-bottom:10px;flex-wrap:wrap;}
-  .venue{font-family:var(--font-mono);font-size:.76rem;font-weight:700;color:var(--accent);background:var(--accent-wash);padding:5px 11px;border-radius:7px;}
-  .status{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--signal);}
-  .status i{width:6px;height:6px;border-radius:50%;background:var(--signal);}
-  .pub-body h3{font-family:var(--font-display);font-weight:600;font-size:1.2rem;line-height:1.28;margin:0 0 10px;letter-spacing:-.01em;}
-  .authors{font-size:.9rem;color:var(--ink-soft);margin:0 0 11px;line-height:1.55;}
-  .authors .me{font-weight:600;}
-  .desc{font-size:.94rem;color:var(--ink-soft);margin:0 0 16px;max-width:62ch;}
-  .links{display:flex;flex-wrap:wrap;gap:10px;}
-  .chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-body);font-size:.78rem;font-weight:800;letter-spacing:.01em;padding:9px 16px;border:none;border-radius:999px;color:#fff;background:var(--accent);box-shadow:0 9px 20px -13px rgba(40,79,170,.75);transition:background .2s ease,box-shadow .2s ease,transform .15s ease;}
-  .chip svg{width:15px;height:15px;flex:none;}
-  .chip:hover{color:#fff;background:var(--accent-deep);box-shadow:0 12px 24px -13px rgba(40,79,170,.9);transform:translateY(-2px);}
-  .chip.disabled{cursor:not-allowed;opacity:.62;background:linear-gradient(135deg,#8aa4d6,#9b86df);box-shadow:none;}
-  .chip.disabled:hover{background:linear-gradient(135deg,#8aa4d6,#9b86df);box-shadow:none;transform:none;}
-  @media(max-width:640px){.pub{grid-template-columns:1fr;}.media{max-width:340px;}}
-
-  /* HOBBIES */
-  .hobby-intro{font-size:1rem;color:var(--ink-soft);margin:0 0 20px;max-width:68ch;}
-  .hobby-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
-  .hobby-item{display:flex;align-items:center;gap:12px;padding:17px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--ink-soft);box-shadow:0 14px 32px -28px rgba(45,78,150,.5);transition:transform .22s cubic-bezier(.2,.8,.2,1),border-color .22s ease,box-shadow .22s ease;}
-  .hobby-item:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:0 18px 36px -27px rgba(45,78,150,.7);}
-  .hobby-icon{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:11px;background:var(--accent-wash);font-size:1.45rem;}
-  @media(max-width:760px){.hobby-grid{grid-template-columns:repeat(2,1fr);}}
-  @media(max-width:420px){.hobby-item{padding:14px 12px;gap:9px;font-size:.92rem}.hobby-icon{width:34px;height:34px;font-size:1.25rem}}
-
-  /* CONTACT */
-  footer{margin-top:clamp(56px,8vw,96px);}
-  .contact{padding:0 var(--pad);max-width:var(--content-max);}
-  .contact-card{background:#071A46;border:none;border-radius:18px;padding:clamp(28px,4vw,40px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px;color:#fff;box-shadow:0 26px 54px -30px rgba(7,26,70,.65);}
-  .contact-card h3{font-family:var(--font-display);font-weight:600;font-size:1.5rem;margin:0 0 6px;letter-spacing:-.01em;}
-  .contact-card p{margin:0;color:rgba(255,255,255,.86);font-size:.94rem;}
-  .contact-card .mail{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:.88rem;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);color:#fff;padding:12px 19px;border-radius:11px;transition:background .2s ease,transform .15s ease;}
-  .contact-card .mail:hover{background:rgba(255,255,255,.26);transform:translateY(-2px);}
-  .colophon{font-family:var(--font-mono);font-size:.66rem;color:var(--ink-faint);padding:28px var(--pad) 44px;letter-spacing:.03em;}
-
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);}
-  .reveal.in{opacity:1;transform:none;}
-  .cv-item.reveal.in,.pub.reveal.in{transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s ease,box-shadow .22s ease;}
-  .cv-item.reveal.in:hover,.pub.reveal.in:hover{transform:translateX(6px);}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;}
-  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}.reveal{opacity:1;transform:none;}html{scroll-behavior:auto;}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tianyu Li 李天羽 — Robot-Use Agents &amp; Dexterous Manipulation</title>
+  <meta name="description" content="Tianyu Li, MSc student at NTU Singapore and algorithm intern at Sharpa. Research on robot-use agents (RUA), tactile feedback and dexterous manipulation with humanoid hands.">
+  <link rel="canonical" href="https://leety09.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://leety09.github.io/">
+  <meta property="og:title" content="Tianyu Li 李天羽 — Robot-Use Agents &amp; Dexterous Manipulation">
+  <meta property="og:description" content="MSc student at NTU Singapore and algorithm intern at Sharpa. Research on robot-use agents (RUA) and dexterous manipulation with humanoid hands.">
+  <meta property="og:image" content="https://leety09.github.io/images/homepage-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tianyu Li 李天羽 — Robot-Use Agents and Dexterous Manipulation">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tianyu Li 李天羽 — Robot-Use Agents &amp; Dexterous Manipulation">
+  <meta name="twitter:description" content="MSc student at NTU Singapore and algorithm intern at Sharpa. Research on robot-use agents (RUA) and dexterous manipulation with humanoid hands.">
+  <meta name="twitter:image" content="https://leety09.github.io/images/homepage-og.png">
+  <link rel="icon" type="image/svg+xml" href="images/mark.svg?v=4">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/noto-serif-sc-name.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="theme.js?v=6"></script>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script defer src="site.js?v=6"></script>
+  <script defer src="handoff.js?v=7"></script>
+  <script defer src="actions.js?v=6"></script>
 </head>
-<body>
+<body class="home">
+  <a class="skip" href="#research">Skip to publications</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5Zm0 0V8a.5.5 0 0 0 .5.5H20M8.5 12H15m-6.5 4H14"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c5.7 5 5.7 14 0 19-5.7-5-5.7-14 0-19Z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7.3 4.6c-.7-.45-1.55-.02-1.55.83v13.14c0 .85.85 1.28 1.55.83l11.02-6.55a.98.98 0 0 0 0-1.7Z" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="quote" viewBox="0 0 24 24"><path d="M10 6H4v7h5c0 2-2 4-4 5m16-12h-6v7h5c0 2-2 4-4 5"/></symbol>
+    <symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8.5" ry="3"/><path d="M3.5 5v14a8.5 3 0 0 0 17 0V5m-17 7a8.5 3 0 0 0 17 0"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="scholar" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2 0 9l12 7 9.5-5.54v6.8h1.7V9.5L24 9Zm-7 12v3.6c0 1.86 3.16 4 7 4s7-2.14 7-4V14l-7 4Z"/></symbol>
+    <!-- Social marks -->
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.22-3.37-1.22-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V8.98h3.42v1.57h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.29ZM5.32 7.41a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.1 20.45H3.54V8.98H7.1v11.47Z"/></symbol>
+    <symbol id="rednote" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M22.405 9.879c.002.016.01.02.07.019h.725a.797.797 0 0 0 .78-.972.794.794 0 0 0-.884-.618.795.795 0 0 0-.692.794c0 .101-.002.666.001.777m-11.509 4.808c-.203.001-1.353.004-1.685.003a2.5 2.5 0 0 1-.766-.126.025.025 0 0 0-.03.014L7.7 16.127a.025.025 0 0 0 .01.032c.111.06.336.124.495.124c.66.01 1.32.002 1.981 0q.017 0 .023-.015l.712-1.545a.025.025 0 0 0-.024-.036zM.477 9.91c-.071 0-.076.002-.076.01l-.01.08c-.027.397-.038.495-.234 3.06c-.012.24-.034.389-.135.607c-.026.057-.033.042.003.112c.046.092.681 1.523.787 1.74c.008.015.011.02.017.02c.008 0 .033-.026.047-.044q.219-.282.371-.606c.306-.635.44-1.325.486-1.706c.014-.11.021-.22.03-.33l.204-2.616l.022-.293c.003-.029 0-.033-.03-.034zm7.203 3.757a1.4 1.4 0 0 1-.135-.607c-.004-.084-.031-.39-.235-3.06a.4.4 0 0 0-.01-.082c-.004-.011-.052-.008-.076-.008h-1.48c-.03.001-.034.005-.03.034l.021.293q.114 1.473.233 2.946c.05.4.186 1.085.487 1.706c.103.215.223.419.37.606c.015.018.037.051.048.049c.02-.003.742-1.642.804-1.765c.036-.07.03-.055.003-.112m3.861-.913h-.872a.126.126 0 0 1-.116-.178l1.178-2.625a.025.025 0 0 0-.023-.035l-1.318-.003a.148.148 0 0 1-.135-.21l.876-1.954a.025.025 0 0 0-.023-.035h-1.56q-.017 0-.024.015l-.926 2.068c-.085.169-.314.634-.399.938a.5.5 0 0 0-.02.191a.46.46 0 0 0 .23.378a1 1 0 0 0 .46.119h.59c.041 0-.688 1.482-.834 1.972a.5.5 0 0 0-.023.172a.47.47 0 0 0 .23.398c.15.092.342.12.475.12l1.66-.001q.017 0 .023-.015l.575-1.28a.025.025 0 0 0-.024-.035m-6.93-4.937H3.1a.032.032 0 0 0-.034.033c0 1.048-.01 2.795-.01 6.829c0 .288-.269.262-.28.262h-.74c-.04.001-.044.004-.04.047c.001.037.465 1.064.555 1.263c.01.02.03.033.051.033c.157.003.767.009.938-.014c.153-.02.3-.06.438-.132c.3-.156.49-.419.595-.765c.052-.172.075-.353.075-.533q.003-3.495-.007-6.991a.03.03 0 0 0-.032-.032zm11.784 6.896q-.002-.02-.024-.022h-1.465c-.048-.001-.049-.002-.05-.049v-4.66c0-.072-.005-.07.07-.07h.863c.08 0 .075.004.075-.074V8.393c0-.082.006-.076-.08-.076h-3.5c-.064 0-.075-.006-.075.073v1.445c0 .083-.006.077.08.077h.854c.075 0 .07-.004.07.07v4.624c0 .095.008.084-.085.084c-.37 0-1.11-.002-1.304 0c-.048.001-.06.03-.06.03l-.697 1.519s-.014.025-.008.036s.013.008.058.008q2.622.003 5.243.002c.03-.001.034-.006.035-.033zm4.177-3.43q0 .021-.02.024c-.346.006-.692.004-1.037.004q-.021-.003-.022-.024q-.006-.651-.01-1.303c0-.072-.006-.071.07-.07l.733-.003c.041 0 .081.002.12.015c.093.025.16.107.165.204c.006.431.002 1.153.001 1.153m2.67.244a1.95 1.95 0 0 0-.883-.222h-.18c-.04-.001-.04-.003-.042-.04V10.21q.001-.198-.025-.394a1.8 1.8 0 0 0-.153-.53a1.53 1.53 0 0 0-.677-.71a2.2 2.2 0 0 0-1-.258c-.153-.003-.567 0-.72 0c-.07 0-.068.004-.068-.065V7.76c0-.031-.01-.041-.046-.039H17.93s-.016 0-.023.007q-.008.008-.008.023v.546c-.008.036-.057.015-.082.022h-.95c-.022.002-.028.008-.03.032v1.481c0 .09-.004.082.082.082h.913c.082 0 .072.128.072.128v1.148s.003.117-.06.117h-1.482c-.068 0-.06.082-.06.082v1.445s-.01.068.064.068h1.457c.082 0 .076-.006.076.079v3.225c0 .088-.007.081.082.081h1.43c.09 0 .082.007.082-.08v-3.27c0-.029.006-.035.033-.035l2.323-.003a.7.7 0 0 1 .28.061a.46.46 0 0 1 .274.407c.008.395.003.79.003 1.185c0 .259-.107.367-.33.367h-1.218c-.023.002-.029.008-.028.033q.276.655.57 1.303a.05.05 0 0 0 .04.026c.17.005.34.002.51.003c.15-.002.517.004.666-.01a2 2 0 0 0 .408-.075c.59-.18.975-.698.976-1.313v-1.981q.001-.191-.034-.38c0 .078-.029-.641-.724-.998"/></symbol>
+  </svg>
 
-<!-- ===================== TOP NAV ===================== -->
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="#about">TIANYU<span>·</span>LI</a>
-    <nav class="topnav" aria-label="Sections">
-      <a href="#about" class="active">About</a>
-      <a href="#news">News</a>
-      <a href="#education">Education</a>
-      <a href="#experience">Research Experience</a>
-      <a href="#publications">Publications</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<div class="layout">
-
-  <!-- ===================== SIDEBAR ===================== -->
-  <aside class="sidebar">
-    <div class="side-inner">
-      <div class="photo">
-        <img src="images/profile.jpg?v=eaa8bb9" alt="Tianyu Li">
+  <div class="layout" id="about">
+    <aside class="profile" aria-labelledby="name">
+      <a class="portrait" data-photo="Tianyu Li · University of Liverpool" href="images/portrait.webp" aria-label="View Tianyu Li’s graduation photo">
+        <img src="images/portrait.webp" width="800" height="1200" alt="Tianyu Li at his University of Liverpool graduation" fetchpriority="high">
+      </a>
+      <div class="identity">
+        <h1 id="name">Tianyu Li <span lang="zh-Hans">李天羽</span></h1>
+        <p>MSc Student, NTU Singapore<br>Algorithm Intern, Sharpa</p>
+        <a class="email" href="mailto:tianyu026@e.ntu.edu.sg">tianyu026@e.ntu.edu.sg</a>
       </div>
-
-      <div class="id-text">
-        <h1 class="name">Tianyu Li</h1>
-        <p class="zh">李天羽</p>
-        <p class="role"><b>Master student at NTU</b><br>Embodied AI · Robot Learning</p>
+      <div class="profiles">
+        <a href="documents/Tianyu_Li_CV.pdf?v=202612" target="_blank" rel="noopener" aria-label="View CV (PDF)" title="Curriculum vitae"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg><span>Curriculum Vitae</span></a>
+        <a href="https://scholar.google.com/citations?hl=en&amp;user=CD8RIJIAAAAJ" aria-label="Google Scholar" title="Google Scholar"><svg class="icon" aria-hidden="true"><use href="#scholar"/></svg><span>Google Scholar</span></a>
+        <a href="https://github.com/Leety09" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a>
+        <a href="https://www.linkedin.com/in/%E5%A4%A9%E7%BE%BD-%E6%9D%8E-3b8167387/" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg><span>LinkedIn</span></a>
+        <a href="https://www.xiaohongshu.com/user/profile/5b67ff3b69d6ce000171010f" aria-label="Xiaohongshu" title="Xiaohongshu"><svg class="icon" aria-hidden="true"><use href="#rednote"/></svg><span>Xiaohongshu</span></a>
       </div>
+    </aside>
 
-      <ul class="side-list">
-        <!-- FILL: location -->
-        <li class="loc"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg><span class="lbl">Singapore</span></li>
-        <li><a href="mailto:tianyu026@e.ntu.edu.sg"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="lbl">Email</span></a></li>
-        <!-- FILL: GitHub -->
-        <li><a href="https://github.com/Leety09" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.22-3.37-1.22-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg><span class="lbl">GitHub</span></a></li>
-        <li><a href="https://www.linkedin.com/in/%E5%A4%A9%E7%BE%BD-%E6%9D%8E-3b8167387/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V8.98h3.42v1.57h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.29ZM5.32 7.41a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.1 20.45H3.54V8.98H7.1v11.47Z"/></svg><span class="lbl">LinkedIn</span></a></li>
-        <li><a href="https://www.xiaohongshu.com/user/profile/5b67ff3b69d6ce000171010f" target="_blank" rel="noopener noreferrer" aria-label="Xiaohongshu"><svg class="ic" viewBox="0 0 24 24" fill="#FF2442"><path d="M22.405 9.879c.002.016.01.02.07.019h.725a.797.797 0 0 0 .78-.972.794.794 0 0 0-.884-.618.795.795 0 0 0-.692.794c0 .101-.002.666.001.777m-11.509 4.808c-.203.001-1.353.004-1.685.003a2.5 2.5 0 0 1-.766-.126.025.025 0 0 0-.03.014L7.7 16.127a.025.025 0 0 0 .01.032c.111.06.336.124.495.124c.66.01 1.32.002 1.981 0q.017 0 .023-.015l.712-1.545a.025.025 0 0 0-.024-.036zM.477 9.91c-.071 0-.076.002-.076.01l-.01.08c-.027.397-.038.495-.234 3.06c-.012.24-.034.389-.135.607c-.026.057-.033.042.003.112c.046.092.681 1.523.787 1.74c.008.015.011.02.017.02c.008 0 .033-.026.047-.044q.219-.282.371-.606c.306-.635.44-1.325.486-1.706c.014-.11.021-.22.03-.33l.204-2.616l.022-.293c.003-.029 0-.033-.03-.034zm7.203 3.757a1.4 1.4 0 0 1-.135-.607c-.004-.084-.031-.39-.235-3.06a.4.4 0 0 0-.01-.082c-.004-.011-.052-.008-.076-.008h-1.48c-.03.001-.034.005-.03.034l.021.293q.114 1.473.233 2.946c.05.4.186 1.085.487 1.706c.103.215.223.419.37.606c.015.018.037.051.048.049c.02-.003.742-1.642.804-1.765c.036-.07.03-.055.003-.112m3.861-.913h-.872a.126.126 0 0 1-.116-.178l1.178-2.625a.025.025 0 0 0-.023-.035l-1.318-.003a.148.148 0 0 1-.135-.21l.876-1.954a.025.025 0 0 0-.023-.035h-1.56q-.017 0-.024.015l-.926 2.068c-.085.169-.314.634-.399.938a.5.5 0 0 0-.02.191a.46.46 0 0 0 .23.378a1 1 0 0 0 .46.119h.59c.041 0-.688 1.482-.834 1.972a.5.5 0 0 0-.023.172a.47.47 0 0 0 .23.398c.15.092.342.12.475.12l1.66-.001q.017 0 .023-.015l.575-1.28a.025.025 0 0 0-.024-.035m-6.93-4.937H3.1a.032.032 0 0 0-.034.033c0 1.048-.01 2.795-.01 6.829c0 .288-.269.262-.28.262h-.74c-.04.001-.044.004-.04.047c.001.037.465 1.064.555 1.263c.01.02.03.033.051.033c.157.003.767.009.938-.014c.153-.02.3-.06.438-.132c.3-.156.49-.419.595-.765c.052-.172.075-.353.075-.533q.003-3.495-.007-6.991a.03.03 0 0 0-.032-.032zm11.784 6.896q-.002-.02-.024-.022h-1.465c-.048-.001-.049-.002-.05-.049v-4.66c0-.072-.005-.07.07-.07h.863c.08 0 .075.004.075-.074V8.393c0-.082.006-.076-.08-.076h-3.5c-.064 0-.075-.006-.075.073v1.445c0 .083-.006.077.08.077h.854c.075 0 .07-.004.07.07v4.624c0 .095.008.084-.085.084c-.37 0-1.11-.002-1.304 0c-.048.001-.06.03-.06.03l-.697 1.519s-.014.025-.008.036s.013.008.058.008q2.622.003 5.243.002c.03-.001.034-.006.035-.033zm4.177-3.43q0 .021-.02.024c-.346.006-.692.004-1.037.004q-.021-.003-.022-.024q-.006-.651-.01-1.303c0-.072-.006-.071.07-.07l.733-.003c.041 0 .081.002.12.015c.093.025.16.107.165.204c.006.431.002 1.153.001 1.153m2.67.244a1.95 1.95 0 0 0-.883-.222h-.18c-.04-.001-.04-.003-.042-.04V10.21q.001-.198-.025-.394a1.8 1.8 0 0 0-.153-.53a1.53 1.53 0 0 0-.677-.71a2.2 2.2 0 0 0-1-.258c-.153-.003-.567 0-.72 0c-.07 0-.068.004-.068-.065V7.76c0-.031-.01-.041-.046-.039H17.93s-.016 0-.023.007q-.008.008-.008.023v.546c-.008.036-.057.015-.082.022h-.95c-.022.002-.028.008-.03.032v1.481c0 .09-.004.082.082.082h.913c.082 0 .072.128.072.128v1.148s.003.117-.06.117h-1.482c-.068 0-.06.082-.06.082v1.445s-.01.068.064.068h1.457c.082 0 .076-.006.076.079v3.225c0 .088-.007.081.082.081h1.43c.09 0 .082.007.082-.08v-3.27c0-.029.006-.035.033-.035l2.323-.003a.7.7 0 0 1 .28.061a.46.46 0 0 1 .274.407c.008.395.003.79.003 1.185c0 .259-.107.367-.33.367h-1.218c-.023.002-.029.008-.028.033q.276.655.57 1.303a.05.05 0 0 0 .04.026c.17.005.34.002.51.003c.15-.002.517.004.666-.01a2 2 0 0 0 .408-.075c.59-.18.975-.698.976-1.313v-1.981q.001-.191-.034-.38c0 .078-.029-.641-.724-.998"/></svg><span class="lbl">Xiaohongshu</span></a></li>
-        <li><a href="https://scholar.google.com/citations?hl=en&amp;user=CD8RIJIAAAAJ" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Z"/><path d="M5 13.18V17c0 1.66 3.13 3 7 3s7-1.34 7-3v-3.82l-7 3.82-7-3.82Z"/></svg><span class="lbl">Google Scholar</span></a></li>
-        <!-- FILL: CV -->
-        <li><a href="documents/Tianyu_Li_CV.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path fill="currentColor" d="M6 2h7l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path fill="#fff" fill-opacity=".45" d="M13 2l5 5h-4a1 1 0 0 1-1-1V2Z"/><text x="11.8" y="18" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="6.2" fill="#fff">PDF</text></svg><span class="lbl">CV</span></a></li>
-      </ul>
-
-      <p class="side-foot">© <span class="yr"></span> Tianyu Li</p>
-    </div>
-  </aside>
-
-  <!-- ===================== MAIN ===================== -->
-  <main class="main">
-
-    <!-- ABOUT -->
-    <section class="block first" id="about">
-      <p class="intro reveal">
-        I am currently an MSc student in Robotics &amp; Intelligent Systems at
-        <b><a class="text-link" href="https://www.ntu.edu.sg" target="_blank" rel="noopener noreferrer">Nanyang Technological University</a></b>.
-        Prior to joining NTU, I studied at the
-        <b><a class="text-link" href="https://www.liverpool.ac.uk" target="_blank" rel="noopener noreferrer">University of Liverpool</a></b>,
-        where I worked as a Research Assistant at the
-        <b><a class="text-link" href="https://smartlab.csc.liv.ac.uk" target="_blank" rel="noopener noreferrer">Smart Robotic Lab</a></b>
-        under the supervision of
-        <b><a class="text-link" href="https://cgi.csc.liv.ac.uk/~anguyen/" target="_blank" rel="noopener noreferrer">Prof. Anh Nguyen</a></b>.
-        I graduated from the University of Liverpool with First Class Honours.
-      </p>
-      <div class="interest-card reveal">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M9 8V5a3 3 0 0 1 6 0v3M2 13h3M19 13h3M9 13h.01M15 13h.01M9 17h6"/></svg>Research Interests</h3>
-        <ul class="interest-list">
-          <li>Vision-Language-Action Models</li>
-          <li>Imitation Learning</li>
-          <li>Robotic Grasping</li>
-          <li>Sim-to-Real</li>
-          <li>Data Collection</li>
-          <li>Robot Datasets</li>
-        </ul>
+    <header class="site-header">
+      <nav class="navigation" id="navigation" aria-label="Main">
+        <a href="#about" aria-current="location">About</a>
+        <a href="#research">Publications</a>
+        <a href="#news">News</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="icon-button theme" aria-label="Toggle dark mode" aria-pressed="false" hidden>
+          <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 14.1A9.2 9.2 0 0 1 9.9 3a9.2 9.2 0 1 0 11 11.1Z"/></svg>
+          <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+        </button>
+        <button type="button" class="icon-button menu" aria-controls="navigation" aria-label="Toggle navigation" aria-expanded="false" hidden>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
       </div>
-    </section>
+    </header>
 
-    <!-- NEWS -->
-    <section class="block" id="news">
-      <div class="sec-head reveal"><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h13v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M8 9h6M8 13h5"/></svg></span><h2>News</h2></div>
-      <!-- FILL: edit dates / items as needed -->
-      <ul class="news reveal">
-        <li><span class="when">2026.06.29</span><p class="what">Honored to graduate from the <b>University of Liverpool</b> with First Class Honours.</p></li>
-        <li><span class="when">2026.06.18</span><p class="what">Our paper, <b>Gripper-aware Vision-Language-Action Models</b>, was accepted to <b>ECCV 2026</b>.</p></li>
-        <li><span class="when">2026.06.17</span><p class="what">Our paper, <b>GCA-Bench</b>, was accepted to <b>IROS 2026</b>.</p></li>
-      </ul>
-    </section>
-
-    <!-- EDUCATION -->
-    <section class="block" id="education">
-      <div class="sec-head reveal"><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 10 5-10 5L2 8l10-5Z"/><path d="M6 10.5V15c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></svg></span><h2>Education</h2></div>
-
-      <div class="cv-item reveal">
-        <div class="logo"><img class="logo-ntu" src="images/logo-ntu.png" alt="Nanyang Technological University"></div>
-        <div class="cv-main">
-          <h3><a class="text-link" href="https://www.ntu.edu.sg" target="_blank" rel="noopener noreferrer">Nanyang Technological University (NTU)</a></h3>
-          <p class="cv-sub">MSc, Robotics &amp; Intelligent Systems</p>
-        </div>
-        <div class="cv-date">From Aug 2026</div>
-      </div>
-
-      <div class="cv-item reveal">
-        <div class="logo"><img class="logo-liverpool" src="images/logo-liverpool.png" alt="University of Liverpool"></div>
-        <div class="cv-main">
-          <h3><a class="text-link" href="https://www.liverpool.ac.uk" target="_blank" rel="noopener noreferrer">University of Liverpool</a></h3>
-          <p class="cv-sub">BSc, Computer Science with Software Development<br>First Class Honours (Top 10%)</p>
-        </div>
-        <div class="cv-date">2023 — 2026</div>
-      </div>
-    </section>
-
-    <!-- RESEARCH EXPERIENCE -->
-    <section class="block" id="experience">
-      <div class="sec-head reveal"><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3v6l-5 9a2 2 0 0 0 1.8 3h12.4A2 2 0 0 0 20 18l-5-9V3"/><path d="M8 3h8M7.5 14h9"/></svg></span><h2>Research Experience</h2></div>
-
-      <div class="cv-item reveal">
-        <div class="logo"><img src="images/logo-sharpa.jpg" alt="Sharpa"></div>
-        <div class="cv-main">
-          <h3><a class="text-link" href="https://www.sharpa.com/" target="_blank" rel="noopener noreferrer">Sharpa</a></h3>
-          <p class="cv-sub">Algorithm Intern · Singapore</p>
-        </div>
-        <div class="cv-date">Aug 2026 — Present</div>
-      </div>
-
-      <div class="cv-item reveal">
-        <div class="logo"><img class="logo-smartlab" src="images/logo-smart-robotic-lab.png" alt="Smart Robotic Lab"></div>
-        <div class="cv-main">
-          <h3><a class="text-link" href="https://smartlab.csc.liv.ac.uk" target="_blank" rel="noopener noreferrer">Smart Robotic Lab</a>, <a class="text-link" href="https://www.liverpool.ac.uk" target="_blank" rel="noopener noreferrer">University of Liverpool</a></h3>
-          <p class="cv-sub">Research Assistant · supervised by <a class="text-link" href="https://cgi.csc.liv.ac.uk/~anguyen/" target="_blank" rel="noopener noreferrer">Prof. Anh Nguyen</a> · Liverpool, UK</p>
-        </div>
-        <div class="cv-date">Aug 2025 — Jun 2026</div>
-      </div>
-
-      <div class="cv-item reveal">
-        <div class="logo"><img src="images/logo-hesai.png" alt="Hesai Technology"></div>
-        <div class="cv-main">
-          <h3>Hesai Technology</h3>
-          <p class="cv-sub">Embodied AI Industry Research Intern · Shanghai, China</p>
-        </div>
-        <div class="cv-date">Jul 2024 — Sep 2024</div>
-      </div>
-    </section>
-
-    <!-- PUBLICATIONS -->
-    <section class="block" id="publications">
-      <div class="sec-head reveal"><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3v5h5"/><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Z"/><path d="M9 13h6M9 17h6"/></svg></span><h2>Publications</h2></div>
-
-      <article class="pub reveal">
-        <div class="media">
-          <video src="videos/demo-gripper-aware.mp4" autoplay muted loop playsinline></video>
-          <span class="tag">ECCV 2026</span>
-        </div>
-        <div class="pub-body">
-          <div class="pub-badges"><span class="venue">ECCV 2026</span><span class="status"><i></i>To appear</span></div>
-          <h3>Gripper-aware Vision-Language-Action Models</h3>
-          <p class="authors">Hanyi Zhang, Zihong Luo, <span class="me">Tianyu Li</span>, Khang Nguyen, Basu Hela, Shreyas Kumar, Ngoc Duy Tran, Feng Dai, Khoa Vo, Ngan Le, Shigeru Chiba, Ravi Prakash, Tung D. Ta, Anh Nguyen, Baoru Huang</p>
-          <p class="desc">We introduce MiGA, a dataset of 103,000 demonstrations across five gripper types, and GVLA, a gripper-conditioned VLA framework combining multi-gripper tokenization with a dual Mixture-of-Adapters. Experiments in simulation and on real robots demonstrate improved gripper-aware strategy learning, generalization, and cross-gripper transfer.</p>
-          <div class="links">
-            <a class="chip" href="https://airvlab.github.io/G-VLA/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9S14.4 18.5 12 21c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3Z"/></svg>Homepage</a>
-            <a class="chip" href="documents/GVLA-Gripper-aware-Vision-Language-Action-Models.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5M9 12h6M9 16h6"/></svg>Paper</a>
-            <span class="chip disabled" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.22-3.37-1.22-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>Code Coming Soon</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="pub reveal">
-        <div class="media">
-          <img src="images/gca-bench.png" alt="GCA-Bench overview">
-          <span class="tag">IROS 2026</span>
-        </div>
-        <div class="pub-body">
-          <div class="pub-badges"><span class="venue">IROS 2026</span><span class="status"><i></i>To appear</span></div>
-          <h3>GCA-Bench: Beyond Visual Grasping — Benchmarking Complex Grasping from Detection to Execution</h3>
-          <p class="authors">Hanyi Zhang, Khang Nguyen, Charith Munasinghe, Basu Hela, <span class="me">Tianyu Li</span>, Zihong Luo, Hoan Nguyen, Hans Wernher van de Venn, Yalin Zheng, Ravi Prakash, Tung D. Ta, Anh Nguyen, Baoru Huang</p>
-          <p class="desc">GCA-Bench evaluates robotic grasping as an end-to-end process requiring semantic reasoning, scene understanding, and trajectory-level execution. It comprises 102 tasks across singulated, cluttered, constrained-space, and semantic scenarios, with simulation and real-world demonstrations for evaluating grasping pipelines and VLA models.</p>
-          <div class="links">
-            <a class="chip" href="https://airvlab.github.io/GCA-Bench/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9S14.4 18.5 12 21c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3Z"/></svg>Homepage</a>
-            <a class="chip" href="https://arxiv.org/pdf/2607.14341" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v5h5"/><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Z"/><path d="M9 13h6M9 17h6"/></svg>Paper</a>
-            <span class="chip disabled" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.22-3.37-1.22-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>Code Coming Soon</span>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="block" id="projects">
-      <div class="sec-head reveal"><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 9 4 12l4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></span><h2>Projects</h2></div>
-
-      <article class="pub reveal">
-        <div class="media project-media">
-          <img src="images/autonomous-frontier-explorer.gif" alt="Autonomous Frontier Explorer mapping timelapse">
-          <span class="tag">Webots</span>
-        </div>
-        <div class="pub-body">
-          <div class="pub-badges"><span class="venue">Robotics Project</span><span class="status"><i></i>97.6% Map Coverage</span></div>
-          <h3>Autonomous Frontier Explorer</h3>
-          <p class="desc">An autonomous exploration and occupancy-grid mapping system for a Pioneer 3-DX robot in Webots. It combines Bayesian log-odds mapping, dynamic frontier selection, hybrid Bug navigation with PD wall following, and recovery behaviours for loops, collisions, timeouts, and stalled motion.</p>
-          <div class="links">
-            <a class="chip" href="https://github.com/Leety09/autonomous-frontier-explorer/blob/main/assets/demo/autonomous_exploration.mp4" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/></svg>Demo</a>
-            <a class="chip" href="https://github.com/Leety09/autonomous-frontier-explorer/blob/main/docs/technical_report.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5M9 12h6M9 16h6"/></svg>Report</a>
-            <a class="chip" href="https://github.com/Leety09/autonomous-frontier-explorer" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.22-3.37-1.22-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>Code</a>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- HOBBIES -->
-    <section class="block" id="hobbies">
-      <div class="sec-head reveal"><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.6-9.2-9C1.2 8.8 3 5 6.8 5c2.2 0 3.7 1.3 5.2 3 1.5-1.7 3-3 5.2-3C21 5 22.8 8.8 21.2 12 19 16.4 12 21 12 21Z"/></svg></span><h2>Hobbies</h2></div>
-      <p class="hobby-intro reveal">Outside of research, I am an avid sports enthusiast and a confident player in basketball, tennis, badminton, and table tennis.</p>
-      <div class="hobby-grid reveal">
-        <div class="hobby-item"><span class="hobby-icon" aria-hidden="true">🏀</span><span>Basketball</span></div>
-        <div class="hobby-item"><span class="hobby-icon" aria-hidden="true">🎾</span><span>Tennis</span></div>
-        <div class="hobby-item"><span class="hobby-icon" aria-hidden="true">🏸</span><span>Badminton</span></div>
-        <div class="hobby-item"><span class="hobby-icon" aria-hidden="true">🏓</span><span>Table Tennis</span></div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <footer id="contact">
-      <section class="block" style="padding-bottom:0;">
-        <div class="sec-head reveal"><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><h2>Contact</h2></div>
+    <main>
+      <section class="bio" aria-label="About Tianyu Li">
+        <p>I’m an algorithm intern at <a href="https://www.sharpa.com/">Sharpa</a>, advised by <a href="https://si-lhouette.github.io/">Dr.&nbsp;Yuman&nbsp;Gao</a> and <a href="https://marsyang.site/">Prof.&nbsp;Jianfei&nbsp;Yang</a>. I’m also pursuing an MSc in Robotics &amp; Intelligent Systems at <a href="https://www.ntu.edu.sg/">Nanyang Technological University</a>.</p>
+        <p>Previously, I was a research assistant under <a href="https://cgi.csc.liv.ac.uk/~anguyen/">Prof.&nbsp;Anh&nbsp;Nguyen</a> at the <a href="https://www.liverpool.ac.uk/">University of Liverpool</a>.</p>
+        <p>My research focuses on <strong>robot-use agents (RUA)</strong> and <strong>dexterous manipulation</strong>.</p>
       </section>
-      <div class="contact reveal">
-        <div class="contact-card">
-          <div>
-            <h3>Let&rsquo;s talk robots.</h3>
-            <p>I am actively seeking research internship opportunities and PhD positions for 2027 or 2028.</p>
-          </div>
-          <a class="mail" href="mailto:tianyu026@e.ntu.edu.sg">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            tianyu026@e.ntu.edu.sg
-          </a>
+
+      <section id="research" class="research" aria-labelledby="research-heading">
+        <div class="section-heading" id="publications">
+          <h2 id="research-heading"><span>Selected </span>Publications</h2>
+          <button id="handoff" class="handoff" type="button" aria-label="Pass the book between the two robots" hidden>
+            <canvas width="120" height="44" aria-hidden="true"></canvas>
+          </button>
+          <button class="previews" type="button" aria-controls="papers handoff" hidden>
+            <svg class="icon pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></svg>
+            <svg class="icon play" aria-hidden="true"><use href="#play"/></svg>
+            <span>Pause previews</span>
+          </button>
         </div>
+        <div class="work-list" id="papers">
+          <article class="work" id="grimodex">
+            <a class="cover" href="videos/grimodex.mp4" data-demo="GrimoDex · Baking tray preparation in Bench2Dex" aria-label="Play GrimoDex simulation demo" data-preview="videos/grimodex-preview.mp4?v=6">
+              <img src="images/grimodex-preview.webp" alt="Two simulated Sharpa hands preparing a baking tray in Bench2Dex" width="384" height="288">
+              <span class="hand-cams" aria-hidden="true">
+                <span data-hand="L"><canvas width="128" height="128"></canvas></span>
+                <span data-hand="R"><canvas width="128" height="128"></canvas></span>
+              </span>
+              <span class="expand" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span>
+            </a>
+            <div class="work-body">
+              <div class="venue"><span>arXiv preprint</span> 2026</div>
+              <h3><a href="grimodex.html">GrimoDex: How Far Can Robot-Use Agents Reach in Cross-Embodiment Dexterous Manipulation?</a></h3>
+              <p class="authors">Wenhui Huang, <strong>Tianyu Li</strong>, Yuman Gao, Daoyuan Zhu, Jianfei Yang</p>
+              <p class="abstract">GrimoDex achieves an 80.3% success rate across 26 bimanual tasks and 12 arm–hand configurations in the Bench2Dex simulator.</p>
+              <div class="resources">
+                <a href="https://oscarhuangwind.github.io/GrimoDex/"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>Project page</a>
+                <a href="https://arxiv.org/abs/2612.28344"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>Paper</a>
+                <a href="citations/grimodex.bib" data-cite="GrimoDex"><svg class="icon" aria-hidden="true"><use href="#quote"/></svg>BibTeX</a>
+              </div>
+            </div>
+          </article>
+          <article class="work" id="gvla">
+            <a class="cover" href="videos/gvla.mp4" data-demo="GVLA · Grasping with different grippers" aria-label="Play GVLA grasping demo" data-preview="videos/gvla-preview.mp4">
+              <img src="images/gvla-preview.webp" alt="A real robot grasping a green block with a parallel gripper" width="640" height="480">
+              <span class="expand" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span>
+            </a>
+            <div class="work-body">
+              <div class="venue"><span>ECCV</span> 2026</div>
+              <h3><a href="gvla.html">Gripper-Aware Vision Language Action Models</a></h3>
+              <p class="authors">Hanyi Zhang, Zihong Luo, <strong>Tianyu Li</strong>, Khang Nguyen, Basu Hela<span class="more-authors">, Shreyas Kumar, Ngoc Duy Tran, Feng Dai, Charith Munasinghe, Jorge Peña Queralta, Giovanni Toffetti, Khoa Vo, Ngan Le, Ravi Prakash, Quan Vuong, Tung D. Ta, Long Hu, Anh Nguyen, Baoru Huang</span></p>
+              <p class="abstract">GVLA adapts its grasping strategy to the gripper it controls, using 103,000 demonstrations across five gripper types.</p>
+              <div class="resources">
+                <a href="https://airvlab.github.io/G-VLA/"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>Project page</a>
+                <a href="https://arxiv.org/abs/2608.24603"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>Paper</a>
+                <a href="https://huggingface.co/datasets/GVLA/MiGA-Dataset"><svg class="icon" aria-hidden="true"><use href="#data"/></svg>Dataset</a>
+                <a href="citations/gvla.bib" data-cite="GVLA"><svg class="icon" aria-hidden="true"><use href="#quote"/></svg>BibTeX</a>
+              </div>
+            </div>
+          </article>
+          <article class="work" id="gca-bench">
+            <a class="cover" href="gca-bench.html#actions" aria-label="View GCA-Bench grasping sequences" data-frames="images/gca-steps.webp">
+              <img src="images/gca-bench-preview.webp" alt="A robot moving a carton away from neighboring cartons before grasping it" width="232" height="174">
+              <span class="expand" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span>
+            </a>
+            <div class="work-body">
+              <div class="venue"><span>IROS</span> 2026</div>
+              <h3><a href="gca-bench.html">GCA-Bench: Beyond Visual Grasping — Benchmarking Complex Grasping from Detection to Execution</a></h3>
+              <p class="authors">Hanyi Zhang, Khang Nguyen, Charith Munasinghe, Basu Hela, <strong>Tianyu Li</strong><span class="more-authors">, Zihong Luo, Hoan Nguyen, Hans Wernher van de Venn, Yalin Zheng, Ravi Prakash, Tung D. Ta, Anh Nguyen, Baoru Huang</span></p>
+              <p class="abstract">GCA-Bench separates errors in perception, planning and execution across 102 grasping tasks.</p>
+              <div class="resources">
+                <a href="https://airvlab.github.io/GCA-Bench/"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>Project page</a>
+                <a href="https://arxiv.org/pdf/2607.14341"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>Paper</a>
+                <a href="https://github.com/airvlab/GCABench"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>Code</a>
+                <a href="citations/gca-bench.bib" data-cite="GCA-Bench"><svg class="icon" aria-hidden="true"><use href="#quote"/></svg>BibTeX</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="news">
+        <h2>News</h2>
+        <ul class="updates">
+          <li><time datetime="2026-12-17">Dec 17, 2026</time><p>Our <a href="#grimodex">GrimoDex</a> preprint and <a href="https://oscarhuangwind.github.io/GrimoDex/">interactive project page</a> are now online.</p></li>
+          <li><time datetime="2026-08">Aug 2026</time><p>I joined <a href="https://www.sharpa.com/">Sharpa</a> as an algorithm intern and started my MSc at NTU Singapore.</p></li>
+          <li><time datetime="2026-06-29">Jun 29, 2026</time><p>I graduated from the University of Liverpool with First Class Honours.</p></li>
+          <li><time datetime="2026-06-18">Jun 18, 2026</time><p>Our paper on <a href="#gvla">gripper-aware vision language action models</a> was accepted to <strong>ECCV 2026</strong>.</p></li>
+          <li><time datetime="2026-06-17">Jun 17, 2026</time><p><a href="#gca-bench">GCA-Bench</a> was accepted to <strong>IROS 2026</strong>.</p></li>
+        </ul>
+      </section>
+
+      <section class="section" id="experience">
+        <h2>Experience</h2>
+        <div class="entry">
+          <div class="logo"><img src="images/logo-sharpa.jpg" loading="lazy" alt=""></div>
+          <div><h3><a href="https://www.sharpa.com/">Sharpa</a></h3>
+            <p>Algorithm Intern · Singapore</p>
+            <p>Advised by <a href="https://si-lhouette.github.io/">Dr.&nbsp;Yuman&nbsp;Gao</a> and <a href="https://marsyang.site/">Prof.&nbsp;Jianfei&nbsp;Yang</a></p>
+          </div>
+          <p class="date">Aug 2026 – Present</p>
+        </div>
+        <div class="entry">
+          <div class="logo"><img src="images/logo-smart-robotic-lab.png" loading="lazy" alt=""></div>
+          <div><h3><a href="https://smartlab.csc.liv.ac.uk/">Smart Robotic Lab</a>, <a href="https://www.liverpool.ac.uk/">University of Liverpool</a></h3>
+            <p>Research Assistant · Liverpool, UK</p>
+            <p>Supervised by <a href="https://cgi.csc.liv.ac.uk/~anguyen/">Prof.&nbsp;Anh&nbsp;Nguyen</a></p>
+          </div>
+          <p class="date">Aug 2025 – Jun 2026</p>
+        </div>
+        <div class="entry">
+          <div class="logo"><img src="images/logo-hesai.png" loading="lazy" alt=""></div>
+          <div><h3>Hesai Technology</h3>
+            <p>Embodied AI Industry Research Intern · Shanghai, China</p>
+          </div>
+          <p class="date">Jul 2024 – Sep 2024</p>
+        </div>
+      </section>
+
+      <section class="section" id="education">
+        <h2>Education</h2>
+        <div class="entry">
+          <div class="logo school"><img src="images/ntu.webp" loading="lazy" alt=""></div>
+          <div><h3><a href="https://www.ntu.edu.sg/">Nanyang Technological University</a></h3>
+            <p>MSc in Robotics &amp; Intelligent Systems</p>
+          </div>
+          <p class="date">Aug 2026 – Present</p>
+        </div>
+        <div class="entry">
+          <div class="logo school"><img src="images/liverpool.webp" loading="lazy" alt=""></div>
+          <div><h3><a href="https://www.liverpool.ac.uk/">University of Liverpool</a></h3>
+            <p>BSc in Computer Science with Software Development</p>
+            <p>First Class Honours · Top 10%</p>
+          </div>
+          <p class="date">2023 – 2026</p>
+        </div>
+      </section>
+
+      <section class="section" id="hobbies">
+        <h2>Outside the Lab</h2>
+        <p>When I’m away from the robots, I play basketball, tennis, badminton and table tennis.</p>
+      </section>
+
+      <section class="section" id="contact">
+        <h2>Contact</h2>
+        <p>I’m looking for research internships and PhD positions starting in 2027 or 2028. You can reach me at <a href="mailto:tianyu026@e.ntu.edu.sg">tianyu026@e.ntu.edu.sg</a>.</p>
+      </section>
+      <footer class="credits">
+        <span>© <span id="year">2026</span> Tianyu Li</span>
+        <a href="#about">Back to top ↑</a>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-bar">
+      <h2 id="viewer-title"></h2>
+      <button class="icon-button" type="button" aria-label="Close dialog" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <img class="full-photo" src="images/portrait.webp" alt="Tianyu Li at his University of Liverpool graduation" hidden>
+    <video controls playsinline data-actions hidden></video>
+    <div id="citation" hidden>
+      <pre tabindex="0"></pre>
+      <div class="citation-controls">
+        <a download>Download .bib</a>
+        <button type="button" class="button primary" aria-live="polite">Copy BibTeX</button>
       </div>
-      <p class="colophon">© <span class="yr"></span> Tianyu Li · Built with plain HTML &amp; CSS.</p>
-    </footer>
-
-  </main>
-</div>
-
-<script>
-  document.querySelectorAll('.yr').forEach(el=>el.textContent=new Date().getFullYear());
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if(!reduce && 'IntersectionObserver' in window){
-    const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.01,rootMargin:'0px 0px 10% 0px'});
-    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-  }else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));}
-
-  // scroll-highlight in the top nav
-  const navLinks=[...document.querySelectorAll('.topnav a')];
-  const sections=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  if('IntersectionObserver' in window){
-    const spy=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){const id='#'+e.target.id;navLinks.forEach(a=>{const on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'});});}});},{rootMargin:'-45% 0px -52% 0px',threshold:0});
-    sections.forEach(s=>spy.observe(s));
-  }
-</script>
+    </div>
+  </dialog>
 </body>
 </html>
